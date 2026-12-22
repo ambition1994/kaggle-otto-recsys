@@ -1,0 +1,21 @@
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  artifacts_dir: data/artifacts
+
+data:
+  # Default Kaggle Parquet dataset (optimized int32/uint8 schema)
+  kaggle_dataset: radek1/otto-full-optimized-memory-footprint
+  # Last 7 days of 28-day train set used as local validation window
+  val_days: 7
+  # Random seed for session truncation split
+  seed: 42
+  # Subsample sessions in dev mode for fast iteration (null = full validation set)
+  dev_val_sessions: 100000
+
+eval:
+  top_k: 20
+  weights:
+    clicks: 0.10
+    carts: 0.30
+    orders: 0.60
